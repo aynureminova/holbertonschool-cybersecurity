@@ -2,10 +2,10 @@
 set -euo pipefail
 
 mkdir -p "$1"
-chown root:"$2" "$1"
+chown root:$2 "$1"
 chmod 2750 "$1"
 
-cat <<CFG > /etc/logrotate.d/app
+cat > /etc/logrotate.d/app <<CFG
 $1/*.log {
     daily
     rotate 7
