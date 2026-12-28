@@ -5,12 +5,12 @@ LOG_DIR="${1:-/var/log/app}"
 LOG_GROUP="${2:-www-data}"
 LOGROTATE_CFG="/etc/logrotate.d/app"
 
-mkdir -p "$LOG_DIR"
-chown root:"$LOG_GROUP" "$LOG_DIR"
-chmod 2750 "$LOG_DIR"
+mkdir -p "$1"
+chown root:"$2" "$1"
+chmod 2750 "$1"
 
 cat > "$LOGROTATE_CFG" <<CFG
-${LOG_DIR}/*.log {
+${1}/*.log {
     daily
     rotate 7
     missingok
@@ -18,7 +18,7 @@ ${LOG_DIR}/*.log {
     compress
     delaycompress
     sharedscripts
-    create 0640 root ${LOG_GROUP}
+    create 0640 root ${2}
 }
 CFG
 
