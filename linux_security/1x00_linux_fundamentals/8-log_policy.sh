@@ -1,15 +1,11 @@
 #!/bin/bash
 set -euo pipefail
 
-LOG_DIR="${1:-/var/log/app}"
-LOG_GROUP="${2:-www-data}"
-LOGROTATE_CFG="/etc/logrotate.d/app"
-
 mkdir -p "$1"
 chown root:"$2" "$1"
 chmod 2750 "$1"
 
-cat > "$LOGROTATE_CFG" <<CFG
+cat > /etc/logrotate.d/app <<CFG
 ${1}/*.log {
     daily
     rotate 7
@@ -22,5 +18,5 @@ ${1}/*.log {
 }
 CFG
 
-chown root:root "$LOGROTATE_CFG"
-chmod 0644 "$LOGROTATE_CFG"
+chown root:root /etc/logrotate.d/app
+chmod 0644 /etc/logrotate.d/app
