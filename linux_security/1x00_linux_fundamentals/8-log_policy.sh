@@ -5,8 +5,8 @@ mkdir -p "$1"
 chown root:"$2" "$1"
 chmod 2750 "$1"
 
-cat > /etc/logrotate.d/app <<CFG
-${1}/*.log {
+cat <<CFG > /etc/logrotate.d/app
+$1/*.log {
     daily
     rotate 7
     missingok
@@ -14,7 +14,7 @@ ${1}/*.log {
     compress
     delaycompress
     sharedscripts
-    create 0640 root ${2}
+    create 0640 root $2
 }
 CFG
 
